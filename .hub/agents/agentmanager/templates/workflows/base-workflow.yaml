@@ -1,0 +1,46 @@
+# Base Workflow Template
+# Copy this file to agents/[agent-name]/workflows/[workflow-name]/workflow.yaml
+
+name: workflow-name                  # REQUIRED: Workflow identifier
+description: Brief workflow description  # REQUIRED
+version: 1.0.0                       # REQUIRED
+
+# Workflow Configuration
+adaptive: false                      # Can dynamically adjust stages
+allowSkip: false                     # User can skip stages
+allowReorder: false                  # Stages can be reordered
+
+# Stages
+stages:
+  - id: stage-1                      # REQUIRED: Unique stage identifier
+    name: Stage One                  # REQUIRED: Display name
+    file: stages/01-stage.md         # REQUIRED: Path to stage content
+    order: 1                         # REQUIRED: Execution order
+    required: true                   # Can this stage be skipped?
+    dependencies: []                 # Stage IDs that must complete first
+    conditions: []                   # Conditions to run this stage
+    outputs: []                      # Data to pass to next stages
+    
+  - id: stage-2
+    name: Stage Two
+    file: stages/02-stage.md
+    order: 2
+    required: true
+    dependencies:
+      - stage-1
+    conditions: []
+    outputs: []
+
+# Stage Transitions
+transitions:
+  - from: stage-1
+    to: stage-2
+    condition: ""                    # Optional: condition expression
+    
+# Workflow Outputs
+outputs:
+  artifacts: []                      # Files/data produced
+  summary: |                         # Summary template
+    Workflow completed successfully.
+    Stages executed: {stages_completed}
+    Artifacts generated: {artifacts}

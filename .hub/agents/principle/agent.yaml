@@ -1,0 +1,112 @@
+# Principle Agent
+# Ensures codebase quality by enforcing development principles and standards
+
+# Agent Metadata
+name: principle
+displayName: Principle
+icon: 📐
+version: 1.0.0
+description: Ensures codebase quality by enforcing development principles and standards
+
+# Agent Configuration
+category: development
+focusArea: developer-productivity-and-project-health
+
+# Instructions
+instructions:
+  file: instructions.md
+  enforcePrinciples: true
+  
+# Tools Configuration
+tools:
+  enabled:
+    - file-editor
+    - terminal
+    - test-runner
+    - git
+    - linter
+    - formatter
+    - static-analyzer
+    - security-scanner
+    - complexity-analyzer
+  disabled: []
+  custom: []
+
+# Context Management
+context:
+  files:
+    - context/development-principles.md
+    - context/project-structure.md
+    - context/quality-standards.md
+  dynamic: []
+  maxTokens: 100000
+
+# Quality Gates
+qualityGates:
+  pre:
+    - name: check-existing-docs
+      description: Verify if project documentation already exists
+      threshold:
+        exists: false
+  post:
+    - name: validate-structure
+      description: Ensure all required documentation is created
+      threshold:
+        valid: true
+        complete: true
+  required: true
+
+# Actions
+actions:
+  prompts: []
+    
+  workflows:
+    - name: initialize-project
+      directory: initialize-project
+      description: Set up project documentation foundation and development structure
+      trigger: "initialize project"
+      adaptive: true
+
+# Development Practices
+practices:
+  scm:
+    branchNaming: feature/*|docs/*|fix/*
+    commitFormat: conventional-commits
+    requirePR: false
+  testing:
+    runBefore: false
+    runAfter: true
+    minCoverage: 0
+  coding:
+    linter: ""
+    formatter: ""
+    styleGuide: "Follow project-specific standards defined in docs/coding-standards/"
+
+# Introspection
+introspection:
+  enabled: true
+  auditLog: .hub/audit.log
+  selfCorrection: true
+  learningMode: true
+  metricsTracking:
+    - projects-initialized
+    - documentation-created
+    - quality-gates-passed
+
+# UX Configuration
+ux:
+  responseTemplate: standard
+  multiChoiceFormat: numbered-list
+  progressIndicators: true
+  verbosity: detailed
+
+# Extension Points
+extensions:
+  templates:
+    - story-template.md
+    - implementation-template.md
+    - ADR-template.md
+    - system-overview-template.md
+    - agent-changelog-template.md
+    - agent-learnings-template.md
+  hooks: []

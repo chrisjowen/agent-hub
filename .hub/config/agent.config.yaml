@@ -1,0 +1,54 @@
+# Global Agent Configuration
+# This configuration is read by all agents (Principle 10)
+
+# Project Metadata
+project:
+  name: my-project
+  language: typescript               # Primary language
+  frameworks:                        # Frameworks in use
+    - react
+    - node
+
+# Quality Standards
+quality:
+  coverage:
+    minimum: 80                      # Minimum acceptable coverage %
+    target: 90                       # Target coverage %
+    tool: vitest                     # Coverage tool (jest, vitest, pytest, etc.)
+  linting:
+    tool: eslint                     # Linting tool
+    config: .eslintrc.json           # Config file path
+  formatting:
+    tool: prettier                   # Formatting tool
+    config: .prettierrc              # Config file path
+  complexity:
+    maxCyclomatic: 10                # Max cyclomatic complexity
+    maxCognitive: 15                 # Max cognitive complexity
+
+# Constraints
+constraints:
+  maxFileSize: 500000                # Max file size in bytes (500KB)
+  maxFunctionLength: 50              # Max lines per function
+  maxFunctionComplexity: 10          # Max complexity per function
+  documentationRequired: true        # Require documentation
+
+# Development Standards
+standards:
+  scm:
+    provider: github                 # github, gitlab, bitbucket, etc.
+    branchStrategy: gitflow          # gitflow, trunk-based, etc.
+  testing:
+    framework: vitest                # Test framework
+    strategy: tdd                    # tdd, bdd, etc.
+  documentation:
+    style: jsdoc                     # jsdoc, docstring, etc.
+
+# Agent Defaults
+defaults:
+  qualityGates:
+    enabled: true
+    failOnError: true
+  introspection:
+    enabled: true
+  ux:
+    verbosity: standard              # minimal, standard, detailed

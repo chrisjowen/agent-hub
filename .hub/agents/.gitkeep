@@ -1,0 +1,11 @@
+# This directory contains agent definitions.
+# Each agent should have its own subdirectory with the structure:
+#
+# agents/[agent-name]/
+# ├── agent.yaml          # Agent specification
+# ├── instructions.md     # Core instructions
+# ├── context/           # Context files
+# ├── prompts/           # Single-stage prompts
+# └── workflows/         # Multi-stage workflows
+#
+# Use templates from agentmanager/templates/agents/ to create new agents.

@@ -1,0 +1,80 @@
+# Base Agent Template
+# Copy this file to agents/[agent-name]/agent.yaml and customize
+
+# Agent Metadata
+name: agent-name                     # REQUIRED: Use kebab-case
+displayName: Agent Display Name      # REQUIRED: Human-readable name
+version: 1.0.0                       # REQUIRED: Semantic version
+description: Brief description of what this agent does  # REQUIRED
+
+# Agent Configuration
+category: development                # REQUIRED: development, audit, ideation, etc.
+focusArea: general                   # REQUIRED: Specific focus area
+
+# Instructions
+instructions:
+  file: instructions.md              # REQUIRED: Primary instruction file
+  enforcePrinciples: true            # Enforce DevHub principles
+  
+# Tools Configuration
+tools:
+  enabled:                           # List of tool categories/names
+    - file-editor
+    - terminal
+  disabled: []                       # Explicitly disabled tools
+  custom: []                         # Custom tool definitions
+
+# Context Management (Principle 1: Excellent Context)
+context:
+  files: []                          # Relative paths to context files
+  dynamic: []                        # Dynamic context sources
+  maxTokens: 100000                  # Context window budget
+
+# Quality Gates (Principle 2: Shift Left)
+qualityGates:
+  pre: []                            # Run before development
+  post: []                           # Run after development
+  required: true                     # Fail if gates don't pass
+
+# Actions
+actions:
+  prompts: []                        # Single-stage prompts
+  workflows: []                      # Multi-stage workflows
+
+# Development Practices (Principle 3: Consistent Development Practices)
+practices:
+  scm:
+    branchNaming: feature/{issue}-{description}
+    commitFormat: conventional-commits
+    requirePR: true
+  testing:
+    runBefore: true
+    runAfter: true
+    minCoverage: 80
+  coding:
+    linter: ""
+    formatter: ""
+    styleGuide: ""
+
+# Introspection (Principle 5: Introspective)
+introspection:
+  enabled: true
+  auditLog: .devhub/audit.log
+  selfCorrection: true
+  learningMode: false
+  metricsTracking:
+    - code-quality
+    - test-coverage
+    - completion-time
+
+# UX Configuration (Principle 8: Consistent UX Interactions)
+ux:
+  responseTemplate: standard
+  multiChoiceFormat: numbered-list
+  progressIndicators: true
+  verbosity: standard                # minimal, standard, detailed
+
+# Extension Points (Principle 9: Extensible)
+extensions:
+  templates: []                      # Custom template paths
+  hooks: []                          # Lifecycle hooks

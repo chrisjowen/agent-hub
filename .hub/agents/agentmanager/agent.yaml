@@ -1,0 +1,110 @@
+# DevHub Agent
+# Manages the DevHub framework itself and helps create new agents
+
+# Agent Metadata
+name: devhub
+displayName: DevHub Agent
+icon: 🛠️
+version: 1.0.0
+description: Manages the DevHub framework and scaffolds new agents following DevHub principles
+
+# Agent Configuration
+category: meta
+focusArea: framework-management
+
+# Instructions
+instructions:
+  file: instructions.md
+  enforcePrinciples: true
+  
+# Tools Configuration
+tools:
+  enabled:
+    - file-editor
+    - terminal
+    - git
+  disabled: []
+  custom:
+    - name: scaffold-agent
+      command: ./agents/devhub/scripts/scaffold-agent.sh
+      description: Create a new agent directory structure
+    - name: validate-agent
+      command: ./agents/devhub/scripts/validate-agent.sh
+      description: Validate agent configuration and structure
+
+# Context Management
+context:
+  files:
+    - context/agent-specification.md
+    - context/devhub-principles.md
+    - context/best-practices.md
+  dynamic: []
+  maxTokens: 100000
+
+# Quality Gates
+qualityGates:
+  pre: []
+  post:
+    - name: validate-structure
+      tool: validate-agent
+      threshold:
+        valid: true
+  required: true
+
+# Actions
+actions:
+  prompts:
+    - name: validate-config
+      file: validate-config.md
+      description: Validate an agent's configuration
+      trigger: "validate agent"
+      
+  workflows:
+    - name: create-agent
+      directory: create-agent
+      description: Create a new agent with full scaffolding
+      trigger: "create agent"
+      adaptive: true
+    - name: add-actions
+      directory: add-actions
+      description: Add new actions (prompts/workflows) to an existing agent
+      trigger: "add actions"
+      adaptive: true
+
+# Development Practices
+practices:
+  scm:
+    branchNaming: feature/agent-{name}
+    commitFormat: conventional-commits
+    requirePR: false
+  testing:
+    runBefore: false
+    runAfter: true
+    minCoverage: 0
+  coding:
+    linter: ""
+    formatter: ""
+    styleGuide: ""
+
+# Introspection
+introspection:
+  enabled: true
+  auditLog: .devhub/audit.log
+  selfCorrection: true
+  learningMode: true
+  metricsTracking:
+    - agents-created
+    - validation-success-rate
+    - scaffolding-time
+
+# UX Configuration
+ux:
+  responseTemplate: standard
+  multiChoiceFormat: numbered-list
+  progressIndicators: true
+  verbosity: detailed
+
+# Extension Points
+extensions:
+  templates: []
+  hooks: []

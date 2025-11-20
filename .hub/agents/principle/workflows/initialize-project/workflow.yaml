@@ -1,0 +1,119 @@
+name: initialize-project
+description: Set up project documentation foundation and development structure
+version: 1.0.0
+
+# Workflow Configuration
+adaptive: true
+allowSkip: true  # Some stages can be skipped based on project state
+allowReorder: false
+
+# Stages
+stages:
+  - id: assess-context
+    name: Assess Project Context
+    file: stages/01-assess-context.md
+    order: 1
+    required: true
+    dependencies: []
+    conditions: []
+    outputs:
+      - project-type
+      - has-existing-code
+      - has-existing-docs
+      - tech-stack
+      - team-context
+    
+  - id: gather-information
+    name: Gather Project Information
+    file: stages/02-gather-information.md
+    order: 2
+    required: true
+    dependencies:
+      - assess-context
+    conditions: []
+    outputs:
+      - project-purpose
+      - target-users
+      - business-objectives
+      - technical-requirements
+      - constraints
+    
+  - id: create-documentation
+    name: Create Base Documentation
+    file: stages/03-create-documentation.md
+    order: 3
+    required: true
+    dependencies:
+      - gather-information
+    conditions: []
+    outputs:
+      - docs-created
+      - directory-structure
+      - templates-used
+    
+  - id: analyze-codebase
+    name: Analyze Existing Codebase
+    file: stages/04-analyze-codebase.md
+    order: 4
+    required: false  # Skip if new project
+    dependencies:
+      - create-documentation
+    conditions:
+      - has-existing-code: true
+    outputs:
+      - component-inventory
+      - dependency-list
+      - feature-inventory
+    
+  - id: validate-finalize
+    name: Validate and Finalize
+    file: stages/05-validate-finalize.md
+    order: 5
+    required: true
+    dependencies:
+      - create-documentation
+    conditions: []
+    outputs:
+      - validation-results
+      - completion-status
+      - next-steps
+
+# Stage Transitions
+transitions:
+  - from: assess-context
+    to: gather-information
+    condition: "context-assessed"
+    
+  - from: gather-information
+    to: create-documentation
+    condition: "information-complete"
+    
+  - from: create-documentation
+    to: analyze-codebase
+    condition: "has-existing-code"
+    
+  - from: create-documentation
+    to: validate-finalize
+    condition: "new-project-or-analysis-complete"
+
+# Workflow Outputs
+outputs:
+  artifacts:
+    - docs/🏗️ architecture/business-overview.md
+    - docs/🏗️ architecture/system-overview.md
+    - docs/💻 coding-standards/development-standards.md
+    - docs/📋 agent-changelog.md
+    - docs/🤖 agent/💡 learnings/
+  summary: |
+    Project Initialization Complete!
+    
+    Documentation Structure: {directory-structure}
+    Files Created: {docs-created}
+    Validation: {validation-results}
+    
+    Next Steps:
+    1. Review and customize business-overview.md
+    2. Update system-overview.md with your architecture
+    3. Define technology-specific coding standards
+    4. Begin first feature development
+    5. Keep agent-changelog.md updated with all activities

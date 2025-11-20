@@ -1,0 +1,82 @@
+# AgentManager Framework
+
+This project uses the AgentManager method for AI-driven software development.
+
+## Using AgentManager Agents
+
+AgentManager agents are AI assistants configured with specific roles, tools, and workflows.
+
+### Available Agents
+
+- **agentmanager** (`agents/agentmanager/`) - Creates and manages agents
+
+### How to Use an Agent
+
+1. **Read the agent's instructions**: `agents/[agent-name]/instructions.md`
+2. **Check available actions**: See the `actions` section in `agents/[agent-name]/agent.yaml`
+3. **Trigger an action**: Use the trigger phrases defined in the agent configuration
+
+### Agent Structure
+
+Each agent follows this structure:
+
+```
+agents/[agent-name]/
+├── agent.yaml           # Configuration (tools, actions, quality gates)
+├── instructions.md      # How to use this agent
+├── context/            # Knowledge files the agent references
+├── prompts/            # Single-step actions
+└── workflows/          # Multi-step processes
+```
+
+### Reading an Agent
+
+**Start here**: `agents/[agent-name]/instructions.md`
+
+The instructions file explains:
+- What the agent does
+- How to trigger its actions
+- What to expect from interactions
+- Tips for working with the agent
+
+### Creating a New Agent
+
+To create a new agent, use the AgentManager agent:
+
+**Read**: `agents/agentmanager/instructions.md`
+
+**Trigger**: `create agent [name]` or `create new agent`
+
+The agent will guide you through:
+1. Gathering requirements
+2. Scaffolding structure
+3. Configuring details
+4. Validating the result
+
+### Project Configuration
+
+Global settings are in:
+- `config/agent.config.yaml` - Project-level defaults for all agents
+
+Agent-specific overrides:
+- `config/agent.[name].config.yaml` - Overrides for specific agents
+
+### AgentManager Principles
+
+All agents follow these principles:
+
+1. **Excellent Context** - Perfect documentation and tests
+2. **Shift Left** - Quality checks before and after work
+3. **Consistent Practices** - Defined SCM, testing, coding cycles
+4. **Focused Sessions** - Separate agents for different tasks
+5. **Introspective** - Self-correcting and learning
+6. **Multi-stage Workflows** - Complex tasks as adaptive workflows
+7. **Consistent UX** - Standard response patterns
+8. **Extensible** - Templates and workflows can be extended
+9. **Project Configuration** - All agents read project config
+
+See `README.md` for complete details.
+
+---
+
+**To get started**: Read `agents/agentmanager/instructions.md` and create your first agent.

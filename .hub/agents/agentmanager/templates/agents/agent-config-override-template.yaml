@@ -1,0 +1,23 @@
+# Agent-Specific Configuration Override Template
+# Copy to config/agent.[agent-name].config.yaml
+
+# Override project-level settings for this specific agent
+overrides:
+  quality:
+    coverage:
+      minimum: 85                    # Override global minimum if needed
+      target: 95
+  constraints:
+    maxFileSize: 1000000             # Different limit for this agent
+    maxFunctionLength: 100
+  # Add any other overrides from agent.config.yaml
+
+# Agent-specific custom settings
+custom:
+  # Add agent-specific configuration here
+  # Example:
+  # specialMode: true
+  # customThreshold: 42
+  # features:
+  #   - feature1
+  #   - feature2

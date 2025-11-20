@@ -1,0 +1,100 @@
+name: create-agent
+description: Create a new DevHub agent with proper scaffolding and configuration
+version: 1.0.0
+
+# Workflow Configuration
+adaptive: true
+allowSkip: false
+allowReorder: false
+
+# Stages
+stages:
+  - id: gather-requirements
+    name: Gather Agent Requirements
+    file: stages/01-gather-requirements.md
+    order: 1
+    required: true
+    dependencies: []
+    conditions: []
+    outputs:
+      - agent-name
+      - display-name
+      - description
+      - category
+      - focus-area
+    
+  - id: scaffold-structure
+    name: Scaffold Agent Structure
+    file: stages/02-scaffold-structure.md
+    order: 2
+    required: true
+    dependencies:
+      - gather-requirements
+    conditions: []
+    outputs:
+      - directory-path
+      - files-created
+    
+  - id: configure-agent
+    name: Configure Agent Details
+    file: stages/03-configure-agent.md
+    order: 3
+    required: true
+    dependencies:
+      - scaffold-structure
+    conditions: []
+    outputs:
+      - agent-config
+      - tools-configured
+      - actions-defined
+    
+  - id: validate-finalize
+    name: Validate and Finalize
+    file: stages/04-validate-finalize.md
+    order: 4
+    required: true
+    dependencies:
+      - configure-agent
+    conditions: []
+    outputs:
+      - validation-results
+      - next-steps
+
+# Stage Transitions
+transitions:
+  - from: gather-requirements
+    to: scaffold-structure
+    condition: "agent-name-valid"
+    
+  - from: scaffold-structure
+    to: configure-agent
+    condition: "structure-created"
+    
+  - from: configure-agent
+    to: validate-finalize
+    condition: "configuration-complete"
+
+# Workflow Outputs
+outputs:
+  artifacts:
+    - agents/{agent-name}/agent.yaml
+    - agents/{agent-name}/instructions.md
+    - agents/{agent-name}/context/
+    - agents/{agent-name}/prompts/
+    - agents/{agent-name}/workflows/
+  summary: |
+    Agent Creation Complete!
+    
+    Agent: {agent-name}
+    Location: agents/{agent-name}/
+    Status: {validation-status}
+    
+    Files Created:
+    {files-list}
+    
+    Next Steps:
+    1. Customize agent.yaml configuration
+    2. Update instructions.md with specific behavior
+    3. Add context files if needed
+    4. Create prompts or workflows for actions
+    5. Run 'validate agent {agent-name}' to verify

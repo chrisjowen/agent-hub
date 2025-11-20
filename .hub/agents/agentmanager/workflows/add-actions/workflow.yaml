@@ -1,0 +1,99 @@
+name: add-actions
+description: Add new actions (prompts and workflows) to an existing DevHub agent
+version: 1.0.0
+
+# Workflow Configuration
+adaptive: true
+allowSkip: false
+allowReorder: false
+
+# Stages
+stages:
+  - id: identify-agent
+    name: Identify Target Agent
+    file: stages/01-identify-agent.md
+    order: 1
+    required: true
+    dependencies: []
+    conditions: []
+    outputs:
+      - agent-name
+      - agent-path
+      - agent-config
+    
+  - id: determine-action-type
+    name: Determine Action Type
+    file: stages/02-determine-action-type.md
+    order: 2
+    required: true
+    dependencies:
+      - identify-agent
+    conditions: []
+    outputs:
+      - action-type
+      - action-name
+      - action-description
+    
+  - id: create-prompt-action
+    name: Create Prompt Action
+    file: stages/03-create-prompt-action.md
+    order: 3
+    required: false
+    dependencies:
+      - determine-action-type
+    conditions:
+      - action-type == "prompt"
+    outputs:
+      - prompt-file
+      - prompt-config
+    
+  - id: create-workflow-action
+    name: Create Workflow Action
+    file: stages/04-create-workflow-action.md
+    order: 4
+    required: false
+    dependencies:
+      - determine-action-type
+    conditions:
+      - action-type == "workflow"
+    outputs:
+      - workflow-directory
+      - workflow-stages
+      - workflow-config
+    
+  - id: update-agent-config
+    name: Update Agent Configuration
+    file: stages/05-update-agent-config.md
+    order: 5
+    required: true
+    dependencies:
+      - create-prompt-action
+      - create-workflow-action
+    conditions: []
+    outputs:
+      - updated-config
+      - actions-added
+    
+  - id: validate-configuration
+    name: Validate Agent Configuration
+    file: stages/06-validate-configuration.md
+    order: 6
+    required: true
+    dependencies:
+      - update-agent-config
+    conditions: []
+    outputs:
+      - validation-result
+      - validation-messages
+
+# Quality Gates
+qualityGates:
+  - stage: validate-configuration
+    condition: validation-result == "success"
+    message: "Agent configuration must be valid after adding actions"
+
+# Error Handling
+errorHandling:
+  strategy: rollback
+  retryAttempts: 1
+  notifyOnFailure: true
