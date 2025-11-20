@@ -1,0 +1,72 @@
+# BA Agent
+# Creates and manages user stories and business requirements
+
+# Agent Metadata
+name: ba
+displayName: Business Analyst
+icon: 📋
+version: 1.0.0
+description: Creates and manages user stories and business requirements
+
+# Agent Configuration
+category: business-analysis
+focusArea: requirements-and-planning
+
+# Instructions
+instructions:
+  file: instructions.md
+  
+# Tools Configuration
+tools:
+  enabled:
+    - file-editor
+    - git
+  disabled: []
+  custom: []
+
+# Context Management
+context:
+  files:
+    - context/story-guidelines.md
+  dynamic: []
+  maxTokens: 100000
+
+# Actions
+actions:
+  prompts: []
+      
+  workflows:
+    - name: create-story
+      file: workflows/create-story.yaml
+      description: Interactive workflow to create a user story
+      trigger: "create story"
+
+# Development Practices
+practices:
+  scm:
+    branchNaming: story/*|feature/*
+    commitFormat: conventional-commits
+    requirePR: false
+
+# Introspection
+introspection:
+  enabled: true
+  auditLog: .hub/audit.log
+  selfCorrection: true
+  learningMode: true
+  metricsTracking:
+    - stories-created
+    - stories-refined
+
+# UX Configuration
+ux:
+  responseTemplate: standard
+  multiChoiceFormat: numbered-list
+  progressIndicators: true
+  verbosity: detailed
+
+# Extension Points
+extensions:
+  templates:
+    - templates/story-template.md
+  hooks: []

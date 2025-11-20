@@ -1,0 +1,131 @@
+# Interactive Story Creation Workflow
+name: create-story
+displayName: Create User Story
+description: Interactive workflow to create a user story by capturing information step-by-step
+
+# Pre-flight Checks
+prerequisites:
+  - id: check-project-structure
+    type: directory-exists
+    path: "docs/🎨 features"
+    failureMessage: |
+      ⚠️ Project structure not initialized!
+      
+      The required documentation structure (docs/🎨 features/) doesn't exist yet.
+      This structure is created by the Principle agent during project initialization.
+      
+      Would you like to:
+      [A] Run project initialization now (recommended)
+      [B] Cancel and initialize manually later
+      
+      Your answer: _
+    onFailure: prompt-initialize
+
+steps:
+  - id: gather-title
+    type: question
+    prompt: "What is the title or brief description of this story?"
+    variable: title
+    validation:
+      required: true
+      minLength: 5
+    
+  - id: gather-role
+    type: question
+    prompt: "Who is the user? (e.g., 'registered user', 'admin', 'customer')"
+    variable: role
+    validation:
+      required: true
+    
+  - id: gather-feature
+    type: question
+    prompt: "What does the user want to do? (the feature or capability)"
+    variable: feature
+    validation:
+      required: true
+      minLength: 10
+    
+  - id: gather-benefit
+    type: question
+    prompt: "Why does the user want this? (the benefit or value)"
+    variable: benefit
+    validation:
+      required: true
+      minLength: 10
+    
+  - id: gather-acceptance-criteria
+    type: question
+    prompt: "What are the acceptance criteria? (Enter each criterion, I'll format them as checkboxes. Separate multiple criteria with line breaks or bullets)"
+    variable: acceptance_criteria_raw
+    validation:
+      required: true
+    transform:
+      type: format-as-checklist
+    
+  - id: gather-details
+    type: question
+    prompt: "Any additional details, constraints, or technical notes? (Optional - press Enter to skip)"
+    variable: additional_details
+    validation:
+      required: false
+    default: "No additional details provided."
+    
+  - id: gather-story-points
+    type: question
+    prompt: "Estimated story points? (1, 2, 3, 5, 8, 13, 21, or leave blank)"
+    variable: story_points
+    validation:
+      required: false
+      options: [1, 2, 3, 5, 8, 13, 21]
+    default: "TBD"
+    
+  - id: generate-filename
+    type: computation
+    operation: generate-story-filename
+    inputs:
+      - title
+    output: filename
+    
+  - id: create-file
+    type: file-operation
+    operation: create-from-template
+    template: templates/story-template.md
+    output: "docs/🎨 features/{{filename}}/story-{{filename}}.md"
+    variables:
+      - title
+      - role
+      - feature
+      - benefit
+      - acceptance_criteria
+      - additional_details
+      - story_points
+    
+  - id: git-commit
+    type: git-operation
+    operation: commit
+    files:
+      - "docs/🎨 features/{{filename}}/story-{{filename}}.md"
+    message: "feat: add story {{title}}"
+    conditional:
+      enabled: true
+      skipOnError: true
+    
+  - id: summary
+    type: output
+    template: |
+      ✅ Story created successfully!
+      
+      **File**: `docs/🎨 features/{{filename}}/story-{{filename}}.md`
+      **Title**: {{title}}
+      **User Story**: As a {{role}}, I want {{feature}}, so that {{benefit}}
+      
+      The story has been saved and committed to version control.
+      
+      Would you like to refine this story or create another one?
+
+# Workflow Configuration
+config:
+  allowBack: true
+  confirmBeforeCreate: true
+  autoSave: true
+  errorHandling: prompt-retry
