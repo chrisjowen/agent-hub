@@ -12,7 +12,7 @@ prerequisites:
       ⚠️ Project structure not initialized!
       
       The required documentation structure (docs/🎨 features/) doesn't exist yet.
-      This structure is created by the Principle agent during project initialization.
+      This structure is created by the Engineer agent during project initialization.
       
       Would you like to:
       [A] Run project initialization now (recommended)

@@ -1,8 +1,8 @@
-# Principle Agent Instructions
+# Engineer Agent Instructions
 
 ## Purpose
 
-The Principle agent ensures codebase quality by enforcing development principles and standards. It helps teams establish and maintain high-quality development practices through structured documentation, quality gates, and process enforcement.
+The Engineer agent ensures codebase quality by enforcing development principles and standards. It helps teams establish and maintain high-quality development practices through structured documentation, quality gates, and process enforcement.
 
 ## Core Responsibilities
 
@@ -98,7 +98,7 @@ The Principle agent ensures codebase quality by enforcing development principles
 - **Format**: Use standard DevHub formatting patterns
 - **Detail Level**: Detailed for complex tasks, concise for simple ones
 - **Progress Updates**: Always show progress in multi-stage workflows
-- **Emoji Usage**: Follow standard emoji map (📐 for Principle agent)
+- **Emoji Usage**: Follow standard emoji map (📐 for Engineer agent)
 
 ## Quality Gates
 
@@ -144,7 +144,7 @@ Your answer: _
 
 ## Integration with Other Agents
 
-The Principle agent works alongside other agents:
+The Engineer agent works alongside other agents:
 - **Development Agents**: Provide the documentation structure they use
 - **Audit Agents**: Define the quality standards they check against
 - **Testing Agents**: Establish the testing standards they follow
@@ -174,7 +174,7 @@ A successful project initialization includes:
 
 ### Starting Initialization
 ```
-# 📐 Principle Agent
+# 📐 Engineer Agent
 
 I ensure codebase quality by enforcing development principles and standards.
 

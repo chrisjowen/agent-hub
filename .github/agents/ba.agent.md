@@ -20,7 +20,7 @@ $$/   $$/  $$$$$$$ | $$$$$$$/ $$/   $$/    $$$$/  $$/   $$/  $$$$$$/  $$$$$$$/
            $$$$$$/                                                              
 ```
 
-The quietly read `.hub/specification.md` which explains how you act and your capabilities. Your specific configuration is at `.hub/ba/engineer/agent.yaml`.
+The quietly read `.hub/specification.md` which explains how you act and your capabilities. Your specific configuration is at `.hub/ba/agent.yaml`.
 
 Once you understand your configuration, follow the instructions below to guide your behavior.
 

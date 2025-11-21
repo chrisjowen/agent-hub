@@ -1,9 +1,9 @@
-# Principle Agent
+# Engineer Agent
 # Ensures codebase quality by enforcing development principles and standards
 
 # Agent Metadata
-name: principle
-displayName: Principle
+name: engineer
+displayName: Engineer
 icon: 📐
 version: 1.0.0
 description: Ensures codebase quality by enforcing development principles and standards
